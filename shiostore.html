@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIO STORE — Joki Genshin Impact &amp; Honkai: Star Rail</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. SISTEM DUAL-TEMA SOLID (TANPA GRADASI SAMA SEKALI)
+       ========================================================================= */
+    :root,
+    body.theme-genshin {
+      /* Slide 1: Genshin Impact (Tema Terang — Hitam Pekat & Emas Primogem, Tanpa Warna Biru) */
+      --bg-page: #F8F5EE;
+      --bg-card: #FFFFFF;
+      --bg-card-alt: #F2ECE0;
+      --primary: #141414;
+      --primary-hover: #292524;
+      --primary-contrast: #F8F5EE;
+      --accent: #B58833;
+      --accent-soft: #F3EAD6;
+      --text-main: #141414;
+      --text-muted: #57534E;
+      --border-color: #DFD5C3;
+      --font-display: 'Cinzel', Georgia, serif;
+    }
+
+    body.theme-hsr {
+      /* Slide 2: Honkai: Star Rail (Tema Gelap Luar Angkasa) */
+      --bg-page: #090D16;
+      --bg-card: #111726;
+      --bg-card-alt: #171F33;
+      --primary: #E6B84C;
+      --primary-hover: #D4A63B;
+      --primary-contrast: #090D16;
+      --accent: #38BDF8;
+      --accent-soft: #152238;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-color: #25304A;
+      --font-display: 'Orbitron', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .font-display-theme {
+      font-family: var(--font-display);
+      letter-spacing: 0.03em;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    .font-orbitron {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* Kartu & Bingkai Elegan 1px Solid */
+    .editorial-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .editorial-subcard {
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .hairline-divider {
+      border-color: var(--border-color);
+    }
+
+    /* Ornamen Bintang 4 Sudut */
+    .corner-star {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      color: var(--accent);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    /* Viewport & Track Slider Horizontal */
+    .slider-viewport {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slider-track {
+      display: flex;
+      width: 200%;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .slide-panel {
+      width: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Animasi Halus Wish / Warp / Dialog */
+    @keyframes revealPulse {
+      0% { opacity: 0.45; transform: scale(0.985); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .animate-reveal {
+      animation: revealPulse 0.3s ease-out forwards;
+    }
+
+    /* Custom Range Input Tanpa Gradasi */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      background-color: var(--border-color);
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       2. ATURAN CETAK / SIMPAN PDF (@media print)
+       ========================================================================= */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      body {
+        background-color: #FFFFFF !important;
+        color: #141414 !important;
+        padding-bottom: 0 !important;
+      }
+
+      #loadingOverlay,
+      #floatingAudioBar,
+      #orderModal,
+      .no-print {
+        display: none !important;
+      }
+
+      .slider-viewport {
+        overflow: visible !important;
+      }
+
+      .slider-track {
+        display: block !important;
+        width: 100% !important;
+        transform: none !important;
+      }
+
+      .slide-panel {
+        width: 100% !important;
+        margin-bottom: 20px !important;
+        page-break-inside: avoid;
+      }
+
+      #slideHsr {
+        background-color: #090D16 !important;
+        color: #F8FAFC !important;
+        padding: 16px !important;
+        border-radius: 16px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .editorial-card,
+      .editorial-subcard {
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="theme-genshin pb-24 antialiased">
+
+  <!-- =========================================================================
+       LOADING SCREEN PEMBUKA (SOLID WARNA GADING, HITAM & EMAS)
+       ========================================================================= -->
+  <div id="loadingOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-[#F8F5EE] transition-opacity duration-300">
+    <div class="relative w-full max-w-md rounded-3xl bg-white border border-[#DFD5C3] p-7 sm:p-8 text-center">
+      <!-- Ornamen 4 Sudut -->
+      <svg class="corner-star top-3.5 left-3.5 text-[#B58833]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+      <svg class="corner-star top-3.5 right-3.5 text-[#B58833]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+      <svg class="corner-star bottom-3.5 left-3.5 text-[#B58833]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+      <svg class="corner-star bottom-3.5 right-3.5 text-[#B58833]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+
+      <!-- Emblem / Logo Toko -->
+      <div id="loadingLogoSlot" class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-[#F2ECE0] border border-[#DFD5C3] flex items-center justify-center overflow-hidden"></div>
+
+      <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-[#F3EAD6] text-[#141414] border border-[#DFD5C3] mb-2">
+        Teyvat &bull; Astral Express
+      </span>
+
+      <h1 id="loadingStoreName" class="font-cinzel text-2xl sm:text-3xl font-extrabold text-[#141414] tracking-wider">
+        SHIO STORE
+      </h1>
+      <p id="loadingStoreTagline" class="text-xs sm:text-sm text-[#57534E] mt-2 leading-relaxed">
+        100% Dikerjakan Manual &bull; Amanah &bull; Proses Cepat
+      </p>
+
+      <div class="mt-6 space-y-2.5">
+        <button
+          type="button"
+          onclick="enterStore(true)"
+          class="w-full py-3.5 px-5 rounded-xl bg-[#141414] hover:bg-[#292524] text-[#F8F5EE] font-bold text-sm tracking-wide transition cursor-pointer"
+        >
+          Shio Store
+        </button>
+        <button
+          type="button"
+          onclick="enterStore(false)"
+          class="w-full py-2.5 px-4 rounded-xl bg-[#F2ECE0] hover:bg-[#E7DFCE] text-[#57534E] font-semibold text-xs transition cursor-pointer"
+        >
+          Masuk Tanpa Suara
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       KONTEN UTAMA
+       ========================================================================= -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
+
+    <!-- 1. KARTU PROFIL TOKO, SOSMED, PAYMENT & TOMBOL UTILITAS -->
+    <header class="editorial-card relative rounded-3xl p-6 sm:p-8">
+      <!-- Ornamen 4 Sudut -->
+      <svg class="corner-star top-3.5 left-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+      <svg class="corner-star top-3.5 right-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+      <svg class="corner-star bottom-3.5 left-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+      <svg class="corner-star bottom-3.5 right-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
+        <!-- Slot Logo Toko -->
+        <div id="storeLogoSlot" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl editorial-subcard flex items-center justify-center overflow-hidden shrink-0"></div>
+
+        <div class="flex-1 min-w-0">
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-2.5" style="background-color: var(--accent-soft); color: var(--text-main); border: 1px solid var(--border-color);">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span>Open Order 24 Jam</span>
+          </div>
+
+          <h1 id="headerStoreName" class="font-display-theme text-2xl sm:text-4xl font-extrabold tracking-wide" style="color: var(--text-main);">
+            SHIO STORE
+          </h1>
+          <p id="headerStoreTagline" class="text-xs sm:text-sm font-medium mt-1.5" style="color: var(--text-muted);">
+            100% Dikerjakan Manual &bull; Amanah &bull; Proses Cepat
+          </p>
+
+          <!-- Tautan Media Sosial -->
+          <div class="mt-4 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+            <a
+              id="linkInstagram"
+              href="https://instagram.com/_shio04"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="editorial-subcard inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold hover:opacity-85 transition"
+              style="color: var(--text-main);"
+            >
+              <svg class="w-4 h-4 shrink-0" style="color: var(--primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span id="labelInstagram">Instagram @_shio04</span>
+            </a>
+
+            <a
+              id="linkTiktok"
+              href="https://tiktok.com/@_shio04"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="editorial-subcard inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold hover:opacity-85 transition"
+              style="color: var(--text-main);"
+            >
+              <svg class="w-4 h-4 shrink-0" style="color: var(--accent);" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+              <span id="labelTiktok">TikTok @_shio04</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bar Metode Pembayaran & Tombol Utilitas -->
+      <div class="mt-6 pt-5 border-t hairline-divider flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Metode Pembayaran -->
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider mr-1" style="color: var(--text-muted);">Payment:</span>
+          <span class="editorial-subcard px-3 py-1.5 rounded-lg text-xs font-extrabold tracking-wide" style="color: var(--text-main);">QRIS</span>
+          <span class="editorial-subcard px-3 py-1.5 rounded-lg text-xs font-extrabold tracking-wide" style="color: var(--text-main);">DANA</span>
+          <span class="editorial-subcard px-3 py-1.5 rounded-lg text-xs font-extrabold tracking-wide" style="color: var(--text-main);">GoPay</span>
+        </div>
+
+        <!-- Tombol Cetak PDF & Unduh index.html -->
+        <div class="no-print flex flex-wrap items-center justify-center sm:justify-end gap-2">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="editorial-subcard inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold hover:opacity-85 transition cursor-pointer"
+            style="color: var(--text-main);"
+          >
+            <svg class="w-3.5 h-3.5" style="color: var(--primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Simpan / Cetak PDF</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="downloadIndexHtml()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer"
+            style="background-color: var(--primary); color: var(--primary-contrast);"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Unduh index.html</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. SWITCHER TAB GAME (GENSHIN IMPACT VS HONKAI: STAR RAIL) -->
+    <nav class="no-print editorial-card rounded-2xl p-1.5" aria-label="Pilih Game">
+      <div class="grid grid-cols-2 gap-1.5">
+        <button
+          id="tabBtnGenshin"
+          type="button"
+          onclick="switchSlide(0)"
+          class="py-3 px-3 rounded-xl font-cinzel text-xs sm:text-sm font-extrabold tracking-wider transition flex items-center justify-center gap-2 cursor-pointer"
+          style="background-color: #141414; color: #F8F5EE;"
+        >
+          <span>&#10022;</span>
+          <span>Genshin Impact</span>
+        </button>
+
+        <button
+          id="tabBtnHsr"
+          type="button"
+          onclick="switchSlide(1)"
+          class="py-3 px-3 rounded-xl font-orbitron text-xs sm:text-sm font-bold tracking-wider transition flex items-center justify-center gap-2 cursor-pointer"
+          style="background-color: transparent; color: #57534E;"
+        >
+          <span>&#9733;</span>
+          <span>Honkai: Star Rail</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 3. SLIDER DUA GAME (GESER HORIZONTAL ATAU KLIK TAB) -->
+    <div id="sliderViewport" class="slider-viewport">
+      <div id="sliderTrack" class="slider-track">
+
+        <!-- ===================================================================
+             SLIDE 1: GENSHIN IMPACT (TEMA TERANG — HITAM PEKAT & EMAS PRIMOGEM)
+             =================================================================== -->
+        <section id="slideGenshin" class="slide-panel pr-0 sm:pr-1 space-y-6">
+
+          <!-- Bagian Ciri Khas Teyvat -->
+          <div class="editorial-card rounded-3xl p-5 sm:p-7 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b hairline-divider">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#B58833]">World of Teyvat</span>
+                <h2 class="font-cinzel text-lg sm:text-xl font-extrabold text-[#141414] mt-0.5">
+                  Pemimpin Ekspedisi &amp; 7 Elemen
+                </h2>
+              </div>
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#141414] text-[#F8F5EE]">
+                Teyvat Edition
+              </span>
+            </div>
+
+            <!-- Slot Paimon & Traveler + Balon Dialog Interaktif -->
+            <div class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Paimon -->
+                <div
+                  onclick="nextPaimonQuote()"
+                  role="button"
+                  tabindex="0"
+                  onkeydown="if(event.key==='Enter'||event.key===' ')nextPaimonQuote()"
+                  class="editorial-subcard rounded-2xl p-4 flex items-center gap-4 cursor-pointer hover:border-[#141414] transition"
+                >
+                  <div id="slotFotoPaimon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border border-[#DFD5C3] flex items-center justify-center overflow-hidden shrink-0"></div>
+                  <div class="min-w-0">
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#B58833]">Best Travel Companion</span>
+                    <h3 class="font-cinzel text-base font-extrabold text-[#141414]">Paimon</h3>
+                    <p class="text-xs text-[#57534E] mt-0.5 leading-relaxed">
+                      Ketuk kartu ini untuk mendengar panduan ekspedisi dari Paimon!
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Traveler -->
+                <div
+                  onclick="nextPaimonQuote()"
+                  role="button"
+                  tabindex="0"
+                  onkeydown="if(event.key==='Enter'||event.key===' ')nextPaimonQuote()"
+                  class="editorial-subcard rounded-2xl p-4 flex items-center gap-4 cursor-pointer hover:border-[#141414] transition"
+                >
+                  <div id="slotFotoTraveler" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border border-[#DFD5C3] flex items-center justify-center overflow-hidden shrink-0"></div>
+                  <div class="min-w-0">
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#141414]">Outlander of Teyvat</span>
+                    <h3 class="font-cinzel text-base font-extrabold text-[#141414]">Traveler</h3>
+                    <p class="text-xs text-[#57534E] mt-0.5 leading-relaxed">
+                      Siap menuntaskan Archon Quest, eksplorasi map, dan daily akunmu.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Balon Dialog Interaktif Paimon & Traveler -->
+              <div
+                id="paimonDialogBox"
+                onclick="nextPaimonQuote()"
+                role="button"
+                tabindex="0"
+                onkeydown="if(event.key==='Enter'||event.key===' ')nextPaimonQuote()"
+                class="bg-white border border-[#DFD5C3] rounded-2xl px-4 py-3 flex items-center justify-between gap-3 cursor-pointer hover:border-[#141414] transition"
+              >
+                <div class="min-w-0">
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#B58833] block">Catatan Ekspedisi (Ketuk untuk Ganti)</span>
+                  <p id="paimonDialogText" class="text-xs sm:text-sm font-semibold text-[#141414] mt-0.5">
+                    "Ehe! Serahkan eksplorasi seluruh wilayah Teyvat dan berburu Primogem pada Paimon dan Traveler!"
+                  </p>
+                </div>
+                <span class="no-print shrink-0 px-2.5 py-1 rounded-lg bg-[#141414] text-[#F8F5EE] text-[10px] font-bold">
+                  Next &#8594;
+                </span>
+              </div>
+            </div>
+
+            <!-- 7 Elemen Teyvat -->
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider mb-3 text-[#57534E]">
+                7 Elemen Teyvat
+              </p>
+              <div id="genshinElementsGrid" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
+            </div>
+
+            <!-- Showcase Wish / Karakter Acak Genshin -->
+            <div class="editorial-subcard rounded-2xl p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#B58833]">Intertwined Fate Showcase</span>
+                  <h3 class="font-cinzel text-sm sm:text-base font-extrabold text-[#141414]">Acak Karakter (Wish)</h3>
+                </div>
+                <button
+                  type="button"
+                  onclick="rollGenshinCharacter()"
+                  class="no-print px-3.5 py-2 rounded-xl bg-[#141414] hover:bg-[#292524] text-[#F8F5EE] font-bold text-xs tracking-wide transition cursor-pointer"
+                >
+                  &#10022; Acak Karakter
+                </button>
+              </div>
+
+              <div id="genshinWishCard" class="bg-white border border-[#DFD5C3] rounded-2xl p-4 flex items-center gap-4">
+                <div id="slotWishFoto" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#F2ECE0] border border-[#DFD5C3] flex items-center justify-center overflow-hidden shrink-0"></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                    <span id="wishElemenBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-extrabold text-[#F8F5EE] bg-[#141414]">
+                      <span id="wishElemenIconSlot" class="w-4 h-4 rounded bg-[#292524] border border-[#B58833] inline-flex items-center justify-center overflow-hidden text-[8px] text-[#B58833]">El</span>
+                      <span id="wishElemenText">Cryo</span>
+                    </span>
+                    <span id="wishRegionBadge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#F3EAD6] text-[#141414] border border-[#DFD5C3]">Natlan</span>
+                  </div>
+                  <h4 id="wishNama" class="font-cinzel text-lg sm:text-xl font-extrabold text-[#141414] truncate">Citlali</h4>
+                  <p id="wishSenjata" class="text-xs font-semibold text-[#57534E] mt-0.5">Senjata: Catalyst</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pricelist Genshin Impact -->
+          <div class="editorial-card rounded-3xl p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b hairline-divider">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#B58833]">Katalog Layanan</span>
+                <h2 class="font-cinzel text-lg sm:text-xl font-extrabold text-[#141414] mt-0.5">
+                  Pricelist Joki Genshin Impact
+                </h2>
+              </div>
+            </div>
+
+            <!-- Filter Kategori Genshin -->
+            <div id="genshinFilterBar" class="no-print flex flex-wrap gap-2"></div>
+
+            <!-- Daftar Paket Genshin (Setiap Layanan Memiliki Slot Foto) -->
+            <div id="genshinCatalogContainer" class="space-y-6"></div>
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             SLIDE 2: HONKAI: STAR RAIL (TEMA GELAP LUAR ANGKASA)
+             =================================================================== -->
+        <section id="slideHsr" class="slide-panel pl-0 sm:pl-1 space-y-6">
+
+          <!-- Bagian Ciri Khas Astral Express -->
+          <div class="editorial-card rounded-3xl p-5 sm:p-7 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b hairline-divider">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#38BDF8]">Astral Express Logbook</span>
+                <h2 class="font-orbitron text-base sm:text-lg font-extrabold text-[#F8FAFC] mt-0.5">
+                  Astral Express &amp; Kru Perintis
+                </h2>
+              </div>
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#152238] text-[#E6B84C] border border-[#25304A]">
+                Astral Edition
+              </span>
+            </div>
+
+            <!-- Banner Lebar Astral Express -->
+            <div class="editorial-subcard rounded-2xl overflow-hidden">
+              <div id="slotAstralBanner" class="w-full h-36 sm:h-44 flex items-center justify-center overflow-hidden border-b border-[#25304A]"></div>
+              <div class="p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-orbitron text-xs sm:text-sm font-extrabold text-[#E6B84C]">ASTRAL EXPRESS</h3>
+                  <p class="text-xs text-[#94A3B8] mt-0.5">Melintasi bintang-bintang untuk menuntaskan eksplorasi &amp; Trailblaze Quest.</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#111726] text-[#38BDF8] border border-[#25304A]">
+                  May This Journey Lead Us Starward
+                </span>
+              </div>
+            </div>
+
+            <!-- Pemilih Interaktif Kru Astral Express -->
+            <div class="space-y-3">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#94A3B8]">
+                Pilih Kru Astral Express
+              </p>
+              <div id="kruSelectorGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+              <!-- Kartu Detail Kru Aktif -->
+              <div id="kruDetailCard" class="editorial-subcard rounded-2xl p-4 flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+                <div id="kruActivePhoto" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#111726] border border-[#25304A] flex items-center justify-center overflow-hidden shrink-0"></div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+                    <h4 id="kruActiveName" class="font-orbitron text-sm sm:text-base font-extrabold text-[#E6B84C]">Pom-Pom</h4>
+                    <span id="kruActiveRole" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#111726] text-[#38BDF8] border border-[#25304A]">Conductor</span>
+                  </div>
+                  <p id="kruActiveQuote" class="text-xs sm:text-sm text-[#F8FAFC] leading-relaxed italic">
+                    "Penumpang harap duduk tenang! Perjalanan farming Stellar Jade dan eksplorasi planet segera dimulai, pom!"
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Showcase Warp / Karakter Acak HSR (Dengan Slot Foto Path & Foto Atribut) -->
+            <div class="editorial-subcard rounded-2xl p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#38BDF8]">Star Rail Special Pass</span>
+                  <h3 class="font-orbitron text-sm sm:text-base font-extrabold text-[#F8FAFC]">Acak Karakter (Warp)</h3>
+                </div>
+                <button
+                  type="button"
+                  onclick="rollHsrCharacter()"
+                  class="no-print px-3.5 py-2 rounded-xl bg-[#E6B84C] hover:bg-[#D4A63B] text-[#090D16] font-extrabold text-xs tracking-wide transition cursor-pointer"
+                >
+                  &#9733; Warp Karakter
+                </button>
+              </div>
+
+              <div id="hsrWarpCard" class="bg-[#111726] border border-[#25304A] rounded-2xl p-4 flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+                <!-- Slot Foto Karakter HSR -->
+                <div id="slotWarpFoto" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#171F33] border border-[#25304A] flex items-center justify-center overflow-hidden shrink-0"></div>
+
+                <div class="flex-1 min-w-0 w-full">
+                  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
+                    <h4 id="warpNama" class="font-orbitron text-base sm:text-lg font-extrabold text-[#F8FAFC] truncate">Castorice</h4>
+                    <span id="warpRarity" class="text-xs font-extrabold text-[#E6B84C]">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  </div>
+
+                  <!-- Badge Path & Atribut dengan Bingkai Foto Ikon Masing-Masing -->
+                  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-2">
+                    <!-- Badge Path + Slot Foto Path -->
+                    <div class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-xl bg-[#171F33] border border-[#25304A]">
+                      <div id="slotWarpPathIcon" class="w-6 h-6 rounded-lg bg-[#090D16] border border-[#E6B84C]/60 flex items-center justify-center overflow-hidden shrink-0 text-[8px] font-extrabold text-[#E6B84C]">
+                        Path
+                      </div>
+                      <div class="text-left leading-tight">
+                        <span class="block text-[9px] uppercase tracking-wider text-[#94A3B8]">Path</span>
+                        <span id="warpPathText" class="text-xs font-extrabold text-[#E6B84C]">Remembrance</span>
+                      </div>
+                    </div>
+
+                    <!-- Badge Atribut + Slot Foto Atribut -->
+                    <div class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-xl bg-[#171F33] border border-[#25304A]">
+                      <div id="slotWarpAtributIcon" class="w-6 h-6 rounded-lg bg-[#090D16] border border-[#38BDF8]/60 flex items-center justify-center overflow-hidden shrink-0 text-[8px] font-extrabold text-[#38BDF8]">
+                        Attr
+                      </div>
+                      <div class="text-left leading-tight">
+                        <span class="block text-[9px] uppercase tracking-wider text-[#94A3B8]">Atribut</span>
+                        <span id="warpAtributText" class="text-xs font-extrabold text-[#38BDF8]">Quantum</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="text-xs font-medium text-[#94A3B8] mt-2.5">
+                    Siap menemani petualangan Trailblaze &amp; clear konten endgame!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pricelist Honkai: Star Rail -->
+          <div class="editorial-card rounded-3xl p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b hairline-divider">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#38BDF8]">Katalog Layanan</span>
+                <h2 class="font-orbitron text-base sm:text-lg font-extrabold text-[#F8FAFC] mt-0.5">
+                  Pricelist Joki Honkai: Star Rail
+                </h2>
+              </div>
+            </div>
+
+            <!-- Filter Kategori HSR -->
+            <div id="hsrFilterBar" class="no-print flex flex-wrap gap-2"></div>
+
+            <!-- Daftar Paket HSR (Setiap Layanan Memiliki Slot Foto) -->
+            <div id="hsrCatalogContainer" class="space-y-6"></div>
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       FLOATING AUDIO PLAYER BAR (BAWAH LAYAR)
+       ========================================================================= -->
+  <div id="floatingAudioBar" class="no-print fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:w-96 z-40">
+    <div class="editorial-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="audioToggleBtn"
+          type="button"
+          onclick="toggleAudio()"
+          aria-label="Play atau Pause Backsound"
+          class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 font-bold text-xs transition cursor-pointer"
+          style="background-color: var(--primary); color: var(--primary-contrast);"
+        >
+          &#9654;
+        </button>
+
+        <div class="min-w-0">
+          <p id="audioTrackLabel" class="text-xs font-extrabold truncate" style="color: var(--text-main);">
+            Genshin Impact — Teyvat Harp
+          </p>
+          <p id="audioStatusLabel" class="text-[11px] truncate" style="color: var(--text-muted);">
+            Musik Latar Dijeda
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <svg class="w-4 h-4" style="color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <input
+          id="volumeSlider"
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.4"
+          aria-label="Volume Backsound"
+          oninput="changeVolume(this.value)"
+          class="w-16 sm:w-20"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL PEMESANAN WHATSAPP
+       ========================================================================= -->
+  <div id="orderModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75">
+    <div class="editorial-card w-full max-w-md rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b hairline-divider">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Formulir Order</span>
+          <h3 class="font-display-theme text-lg font-extrabold" style="color: var(--text-main);">Pesan Joki via WhatsApp</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeOrderModal()"
+          aria-label="Tutup"
+          class="w-9 h-9 rounded-xl editorial-subcard flex items-center justify-center text-lg font-bold cursor-pointer"
+          style="color: var(--text-main);"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- Ringkasan Paket -->
+      <div id="orderSummaryBox" class="editorial-subcard rounded-2xl p-3.5 text-xs space-y-1.5"></div>
+
+      <form onsubmit="sendOrderToWhatsApp(event)" class="space-y-3">
+        <div>
+          <label for="customerName" class="block text-xs font-bold mb-1" style="color: var(--text-main);">Nama / Nickname</label>
+          <input
+            id="customerName"
+            type="text"
+            required
+            placeholder="Contoh: Raka"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border hairline-divider focus:outline-none"
+            style="background-color: var(--bg-page); color: var(--text-main);"
+          />
+        </div>
+
+        <div>
+          <label for="customerUid" class="block text-xs font-bold mb-1" style="color: var(--text-main);">UID &amp; Server</label>
+          <input
+            id="customerUid"
+            type="text"
+            required
+            placeholder="Contoh: 801234567 (Server Asia)"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border hairline-divider focus:outline-none"
+            style="background-color: var(--bg-page); color: var(--text-main);"
+          />
+        </div>
+
+        <div>
+          <label for="loginMethod" class="block text-xs font-bold mb-1" style="color: var(--text-main);">Metode Login</label>
+          <select
+            id="loginMethod"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border hairline-divider focus:outline-none"
+            style="background-color: var(--bg-page); color: var(--text-main);"
+          >
+            <option value="HoYoverse / Email">HoYoverse / Email</option>
+            <option value="Google / Gmail">Google / Gmail</option>
+            <option value="Lainnya (Info di WA)">Lainnya (Info di WA)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="orderNotes" class="block text-xs font-bold mb-1" style="color: var(--text-main);">Catatan Tambahan (Opsional)</label>
+          <textarea
+            id="orderNotes"
+            rows="2"
+            placeholder="Contoh: Tolong fokuskan eksplorasi area terbaru dulu"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border hairline-divider focus:outline-none"
+            style="background-color: var(--bg-page); color: var(--text-main);"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-4 rounded-xl font-extrabold text-sm tracking-wide transition cursor-pointer"
+          style="background-color: var(--primary); color: var(--primary-contrast);"
+        >
+          Kirim Order ke WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Elemen Audio untuk Custom MP3 -->
+  <audio id="customBgmPlayer" loop preload="none"></audio>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI_TOKO: TEMPEL LINK FOTO (.jpg/.png) & AUDIO (.mp3) DI SINI
+    // =========================================================================
+    const KONFIGURASI_TOKO = {
+      namaToko: "SHIO STORE",
+      tagline: "100% Dikerjakan Manual • Amanah • Proses Cepat",
+      nomorWA: "6281234567890", // Ganti dengan nomor WhatsApp kamu (diawali kode negara 62)
+      logoToko: "",             // Tempel URL foto logo toko di sini (contoh: "https://i.postimg.cc/.../logo.jpg")
+      instagram: "_shio04",
+      tiktok: "_shio04",
+      backsoundGenshin: "",     // Tempel URL file MP3 backsound Genshin Impact di sini (kosongkan "" untuk melodi bawaan)
+      backsoundHSR: "",         // Tempel URL file MP3 backsound Honkai: Star Rail di sini (kosongkan "" untuk melodi bawaan)
+
+      // -----------------------------------------------------------------------
+      // A. SLOT GENSHIN IMPACT (Tema Terang: Hitam & Emas, Tanpa Warna Biru)
+      // -----------------------------------------------------------------------
+      fotoPaimon: "",           // Tempel URL foto Paimon di sini
+      fotoTraveler: "",         // Tempel URL foto Traveler di sini
+      elemenGenshin: [
+        { nama: "Pyro",    foto: "" }, // Tempel URL ikon elemen Pyro di sini
+        { nama: "Hydro",   foto: "" }, // Tempel URL ikon elemen Hydro di sini
+        { nama: "Anemo",   foto: "" }, // Tempel URL ikon elemen Anemo di sini
+        { nama: "Electro", foto: "" }, // Tempel URL ikon elemen Electro di sini
+        { nama: "Dendro",  foto: "" }, // Tempel URL ikon elemen Dendro di sini
+        { nama: "Cryo",    foto: "" }, // Tempel URL ikon elemen Cryo di sini
+        { nama: "Geo",     foto: "" }  // Tempel URL ikon elemen Geo di sini
+      ],
+      karakterAcakGenshin: [
+        // Jika fotoElemen dikosongkan (""), otomatis mengambil ikon dari elemenGenshin yang cocok
+        { nama: "Citlali",       elemen: "Cryo",    senjata: "Catalyst", region: "Natlan",    foto: "", fotoElemen: "" },
+        { nama: "Mavuika",       elemen: "Pyro",    senjata: "Claymore", region: "Natlan",    foto: "", fotoElemen: "" },
+        { nama: "Furina",        elemen: "Hydro",   senjata: "Sword",    region: "Fontaine",  foto: "", fotoElemen: "" },
+        { nama: "Arlecchino",    elemen: "Pyro",    senjata: "Polearm",  region: "Snezhnaya", foto: "", fotoElemen: "" },
+        { nama: "Nahida",        elemen: "Dendro",  senjata: "Catalyst", region: "Sumeru",    foto: "", fotoElemen: "" },
+        { nama: "Raiden Shogun", elemen: "Electro", senjata: "Polearm",  region: "Inazuma",   foto: "", fotoElemen: "" },
+        { nama: "Zhongli",       elemen: "Geo",     senjata: "Polearm",  region: "Liyue",     foto: "", fotoElemen: "" },
+        { nama: "Venti",         elemen: "Anemo",   senjata: "Bow",      region: "Mondstadt", foto: "", fotoElemen: "" },
+        { nama: "Neuvillette",   elemen: "Hydro",   senjata: "Catalyst", region: "Fontaine",  foto: "", fotoElemen: "" }
+      ],
+
+      // Daftar Layanan Genshin Impact (Tempel link foto masing-masing layanan pada properti foto: "")
+      layananGenshin: [
+        // Explore Map
+        { kategori: "Explore Map", nama: "Mondstadt", harga: "100K", foto: "", detail: "Eksplorasi penuh wilayah Mondstadt, Anemoculus, dan peti harta." },
+        { kategori: "Explore Map", nama: "Liyue",     harga: "110K", foto: "", detail: "Eksplorasi map Liyue lengkap termasuk Geoculus & teka-teki." },
+        { kategori: "Explore Map", nama: "Inazuma",   harga: "150K", foto: "", detail: "Eksplorasi kepulauan Inazuma, Electroculus, dan puzzle." },
+        { kategori: "Explore Map", nama: "Sumeru",    harga: "300K", foto: "", detail: "Eksplorasi menyeluruh hutan hujan & gurun Sumeru + Dendroculus." },
+        { kategori: "Explore Map", nama: "Fontaine",  harga: "170K", foto: "", detail: "Eksplorasi daratan & bawah air Fontaine beserta Hydroculus." },
+        { kategori: "Explore Map", nama: "Natlan",    harga: "170K", foto: "", detail: "Eksplorasi wilayah Natlan, Pyroculus, dan tantangan suku." },
+        { kategori: "Explore Map", nama: "Nod Krai",  harga: "180K", foto: "", detail: "Eksplorasi penuh wilayah Nod Krai hingga seluruh progres bersih." },
+        { kategori: "Explore Map", nama: "Snezhnaya", harga: "180K", foto: "", detail: "Eksplorasi penuh wilayah Snezhnaya beserta chest & waypoint." },
+
+        // Quest
+        { kategori: "Quest", nama: "Archon Quest", harga: "40K", foto: "", detail: "Penyelesaian alur cerita utama Archon Quest dengan cepat & aman." },
+        { kategori: "Quest", nama: "World Quest",  harga: "PM",  foto: "", detail: "Penyelesaian World Quest panjang/berantai (chat admin untuk estimasi)." },
+        { kategori: "Quest", nama: "Story Quest",  harga: "10K", foto: "", detail: "Penyelesaian Story Quest karakter pilihan untuk membuka domain/hadiah." },
+
+        // Daily
+        { kategori: "Daily", nama: "Daily 1 Hari",  harga: "2K",  foto: "", detail: "Selesaikan Daily Commission, habiskan Resin, dan klaim ekspedisi." },
+        { kategori: "Daily", nama: "Daily 7 Hari",  harga: "12K", foto: "", detail: "Paket rawat akun penuh 7 hari + Weekly Boss & Bounty Reputasi." },
+        { kategori: "Daily", nama: "Daily 14 Hari", harga: "24K", foto: "", detail: "Paket hemat rawat akun 2 minggu penuh tanpa resin terbuang." },
+
+        // Primogem
+        { kategori: "Primogem", nama: "160 Primogem",  harga: "3K",  foto: "", detail: "Farming 160 Primogem (setara 1x Wish) secara 100% manual." },
+        { kategori: "Primogem", nama: "1600 Primogem", harga: "30K", foto: "", detail: "Farming 1.600 Primogem (setara 10x Wish) untuk banner incaran." },
+        { kategori: "Primogem", nama: "3200 Primogem", harga: "60K", foto: "", detail: "Farming 3.200 Primogem (setara 20x Wish) aman & terpercaya." }
+      ],
+
+      // -----------------------------------------------------------------------
+      // B. SLOT HONKAI: STAR RAIL (Tema Gelap Luar Angkasa)
+      // -----------------------------------------------------------------------
+      fotoAstralExpress: "",    // Tempel URL banner lebar kereta Astral Express di sini
+      kruHSR: [
+        {
+          nama: "Pom-Pom",
+          peran: "Conductor",
+          foto: "", // Tempel URL foto Pom-Pom di sini
+          kutipan: "\"Penumpang harap duduk tenang! Perjalanan farming Stellar Jade dan eksplorasi planet segera dimulai, pom!\""
+        },
+        {
+          nama: "March 7th",
+          peran: "Preservation / The Hunt",
+          foto: "", // Tempel URL foto March 7th di sini
+          kutipan: "\"Cekrek! Semua progres misi dan peti harta karun bakal diabadikan rapi dengan hasil memuaskan!\""
+        },
+        {
+          nama: "Himeko",
+          peran: "Navigator Astral Express",
+          foto: "", // Tempel URL foto Himeko di sini
+          kutipan: "\"Nikmati waktu santaimu sambil menyeruput kopi, biar kami yang mengarahkan ekspedisi melintasi bintang.\""
+        },
+        {
+          nama: "Trailblazer",
+          peran: "Galactic Baseballer",
+          foto: "", // Tempel URL foto Trailblazer di sini
+          kutipan: "\"Aturan dibuat untuk dilanggar—termasuk rasa malas mengerjakan daily dan quest panjang!\""
+        }
+      ],
+
+      // Ikon Path & Ikon Atribut HSR Global (cukup isi sekali di sini, otomatis dipakai oleh karakterAcakHSR)
+      ikonPathHSR: {
+        "Destruction":  "", // Tempel URL ikon Path Destruction di sini
+        "The Hunt":     "", // Tempel URL ikon Path The Hunt di sini
+        "Erudition":    "", // Tempel URL ikon Path Erudition di sini
+        "Harmony":      "", // Tempel URL ikon Path Harmony di sini
+        "Nihility":     "", // Tempel URL ikon Path Nihility di sini
+        "Preservation": "", // Tempel URL ikon Path Preservation di sini
+        "Abundance":    "", // Tempel URL ikon Path Abundance di sini
+        "Remembrance":  ""  // Tempel URL ikon Path Remembrance di sini
+      },
+      ikonAtributHSR: {
+        "Physical":  "", // Tempel URL ikon Atribut Physical di sini
+        "Fire":      "", // Tempel URL ikon Atribut Fire di sini
+        "Ice":       "", // Tempel URL ikon Atribut Ice di sini
+        "Lightning": "", // Tempel URL ikon Atribut Lightning di sini
+        "Wind":      "", // Tempel URL ikon Atribut Wind di sini
+        "Quantum":   "", // Tempel URL ikon Atribut Quantum di sini
+        "Imaginary": ""  // Tempel URL ikon Atribut Imaginary di sini
+      },
+
+      karakterAcakHSR: [
+        // Jika fotoPath / fotoAtribut kosong (""), otomatis mengambil dari ikonPathHSR / ikonAtributHSR di atas
+        { nama: "Castorice",  path: "Remembrance",  atribut: "Quantum",   rarity: 5, foto: "", fotoPath: "", fotoAtribut: "" },
+        { nama: "The Herta",  path: "Erudition",    atribut: "Ice",       rarity: 5, foto: "", fotoPath: "", fotoAtribut: "" },
+        { nama: "Acheron",    path: "Nihility",     atribut: "Lightning", rarity: 5, foto: "", fotoPath: "", fotoAtribut: "" },
+        { nama: "Firefly",    path: "Destruction",  atribut: "Fire",      rarity: 5, foto: "", fotoPath: "", fotoAtribut: "" },
+        { nama: "Aventurine", path: "Preservation", atribut: "Imaginary", rarity: 5, foto: "", fotoPath: "", fotoAtribut: "" },
+        { nama: "Robin",      path: "Harmony",      atribut: "Physical",  rarity: 5, foto: "", fotoPath: "", fotoAtribut: "" },
+        { nama: "Feixiao",    path: "The Hunt",     atribut: "Wind",      rarity: 5, foto: "", fotoPath: "", fotoAtribut: "" },
+        { nama: "Sunday",     path: "Harmony",      atribut: "Imaginary", rarity: 5, foto: "", fotoPath: "", fotoAtribut: "" },
+        { nama: "Mydei",      path: "Destruction",  atribut: "Imaginary", rarity: 5, foto: "", fotoPath: "", fotoAtribut: "" }
+      ],
+
+      // Daftar Layanan Honkai: Star Rail (Tempel link foto masing-masing layanan pada properti foto: "")
+      layananHSR: [
+        // Eksplore
+        { kategori: "Eksplore", nama: "Herta Space Ship", harga: "15K",  foto: "", detail: "Eksplorasi penuh Herta Space Station, peti harta, dan puzzle." },
+        { kategori: "Eksplore", nama: "Jarilo-VI",        harga: "30K",  foto: "", detail: "Pembersihan seluruh wilayah Jarilo-VI hingga eksplorasi 100%." },
+        { kategori: "Eksplore", nama: "Xianzhou",         harga: "75K",  foto: "", detail: "Eksplorasi menyeluruh Xianzhou Luofu beserta peti dan teka-teki." },
+        { kategori: "Eksplore", nama: "Penacony",         harga: "85K",  foto: "", detail: "Eksplorasi Dreamscape Penacony, Origami Bird, Clockie & chest." },
+        { kategori: "Eksplore", nama: "Amphoreus",        harga: "150K", foto: "", detail: "Full eksplorasi dunia Amphoreus beserta seluruh tantangan." },
+        { kategori: "Eksplore", nama: "Planarcadia",      harga: "130K", foto: "", detail: "Eksplorasi penuh area Planarcadia hingga seluruh progres tuntas." },
+        { kategori: "Eksplore", nama: "Astropolis",       harga: "90K",  foto: "", detail: "Eksplorasi menyeluruh wilayah Astropolis, waypoint & chest." },
+
+        // Quest
+        { kategori: "Quest", nama: "Trailblaze Quest", harga: "40K", foto: "", detail: "Penyelesaian alur cerita utama Trailblaze Quest dengan cepat." },
+        { kategori: "Quest", nama: "Side Story",       harga: "15K", foto: "", detail: "Penyelesaian Companion Mission atau Adventure Mission pilihan." },
+
+        // Event
+        { kategori: "Event", nama: "Event Terbaru", harga: "CHAT", foto: "", detail: "Joki event terbatas untuk mengamankan seluruh hadiah Stellar Jade." },
+
+        // Daily
+        { kategori: "Daily", nama: "Daily Login & Trailblaze Power", harga: "2K/Hari", foto: "", detail: "Daily Training 500 poin, habiskan Trailblaze Power & Assignment." },
+
+        // Stellar Jade
+        { kategori: "Stellar Jade", nama: "160 Stellar Jade", harga: "2K/160", foto: "", detail: "Farming Stellar Jade kelipatan 160 Jade (1x Warp) secara manual." }
+      ]
+    };
+
+    // =========================================================================
+    // DIALOG INTERAKTIF PAIMON & TRAVELER
+    // =========================================================================
+    const DIALOG_PAIMON = [
+      "\"Ehe! Serahkan eksplorasi seluruh wilayah Teyvat dan berburu Primogem pada Paimon dan Traveler!\"",
+      "\"Jangan biarkan Original Resin penuh terbuang sia-sia! Paket Daily siap merawat akunmu setiap hari.\"",
+      "\"Mau gacha karakter impian tapi Primogem masih kurang? Yuk order paket Primogem atau Explore Map sekarang!\""
+    ];
+
+    // =========================================================================
+    // STATE APLIKASI
+    // =========================================================================
+    let currentSlide = 0; // 0 = Genshin Impact, 1 = Honkai: Star Rail
+    let activeFilterGenshin = "Semua";
+    let activeFilterHsr = "Semua";
+    let currentWishIndex = 0;
+    let currentWarpIndex = 0;
+    let activeKruIndex = 0;
+    let paimonQuoteIndex = 0;
+    let selectedOrder = { game: "", paket: "", harga: "" };
+
+    // =========================================================================
+    // HELPER RENDER SLOT FOTO DENGAN FALLBACK BERSIH
+    // =========================================================================
+    function getInitials(label) {
+      return label
+        .split(" ")
+        .map(w => w[0])
+        .join("")
+        .toUpperCase()
+        .slice(0, 2);
+    }
+
+    function renderImageSlot(containerId, url, label, textColor = "#141414", subText = "Slot Foto") {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+
+      const cleanUrl = (url || "").trim();
+      const initials = getInitials(label);
+
+      if (cleanUrl) {
+        el.innerHTML = `
+          <img
+            src="${cleanUrl}"
+            alt="${label}"
+            class="w-full h-full object-cover"
+            onerror="this.parentElement.innerHTML='<div class=\\'flex flex-col items-center justify-center p-2 text-center\\'><span style=\\'color:${textColor}\\' class=\\'text-sm font-extrabold\\'>${initials}</span>${subText ? `<span class=\\'text-[9px] opacity-70 mt-0.5\\'>${subText}</span>` : ""}</div>'"
+          />
+        `;
+      } else {
+        el.innerHTML = `
+          <div class="flex flex-col items-center justify-center p-2 text-center select-none">
+            <span style="color: ${textColor};" class="text-sm sm:text-base font-extrabold tracking-wider">${initials}</span>
+            ${subText ? `<span class="text-[9px] opacity-65 mt-0.5 leading-tight">${subText}</span>` : ""}
+          </div>
+        `;
+      }
+    }
+
+    function renderSmallBadgeIcon(containerId, url, fallbackLabel, textColor) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const cleanUrl = (url || "").trim();
+      if (cleanUrl) {
+        el.innerHTML = `<img src="${cleanUrl}" alt="${fallbackLabel}" class="w-full h-full object-cover" onerror="this.outerHTML='<span style=\\'color:${textColor}\\'>${fallbackLabel}</span>'" />`;
+      } else {
+        el.innerHTML = `<span style="color:${textColor}">${fallbackLabel}</span>`;
+      }
+    }
+
+    // =========================================================================
+    // INISIALISASI PROFIL, SLOT FOTO & ELEMEN CIRI KHAS
+    // =========================================================================
+    function initStoreAndSlots() {
+      document.title = `${KONFIGURASI_TOKO.namaToko} — Joki Genshin Impact & Honkai: Star Rail`;
+      document.getElementById("loadingStoreName").textContent = KONFIGURASI_TOKO.namaToko;
+      document.getElementById("loadingStoreTagline").textContent = KONFIGURASI_TOKO.tagline;
+      document.getElementById("headerStoreName").textContent = KONFIGURASI_TOKO.namaToko;
+      document.getElementById("headerStoreTagline").textContent = KONFIGURASI_TOKO.tagline;
+
+      const igHandle = KONFIGURASI_TOKO.instagram.replace(/^@/, "");
+      const ttHandle = KONFIGURASI_TOKO.tiktok.replace(/^@/, "");
+      document.getElementById("linkInstagram").href = `https://instagram.com/${igHandle}`;
+      document.getElementById("labelInstagram").textContent = `Instagram @${igHandle}`;
+      document.getElementById("linkTiktok").href = `https://tiktok.com/@${ttHandle}`;
+      document.getElementById("labelTiktok").textContent = `TikTok @${ttHandle}`;
+
+      // Logo Toko (Hitam & Emas untuk Genshin)
+      renderImageSlot("loadingLogoSlot", KONFIGURASI_TOKO.logoToko, KONFIGURASI_TOKO.namaToko, "#141414", "SHIO");
+      renderImageSlot("storeLogoSlot", KONFIGURASI_TOKO.logoToko, KONFIGURASI_TOKO.namaToko, "#141414", "Logo Toko");
+
+      // Slot Paimon & Traveler (Hitam & Emas, Tanpa Warna Biru)
+      renderImageSlot("slotFotoPaimon", KONFIGURASI_TOKO.fotoPaimon, "Paimon", "#B58833", "Foto Paimon");
+      renderImageSlot("slotFotoTraveler", KONFIGURASI_TOKO.fotoTraveler, "Traveler", "#141414", "Foto Traveler");
+
+      // 7 Elemen Teyvat (Hitam Pekat #141414 & Emas #B58833)
+      const elementsContainer = document.getElementById("genshinElementsGrid");
+      elementsContainer.innerHTML = KONFIGURASI_TOKO.elemenGenshin.map((el) => {
+        const hasPhoto = (el.foto || "").trim() !== "";
+        return `
+          <div class="editorial-subcard rounded-xl p-2 flex flex-col items-center justify-center text-center gap-1.5">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center overflow-hidden font-extrabold text-xs bg-[#141414] text-[#F8F5EE] border border-[#B58833]">
+              ${
+                hasPhoto
+                  ? `<img src="${el.foto}" alt="${el.nama}" class="w-full h-full object-cover" onerror="this.outerHTML='<span>${el.nama[0]}</span>'" />`
+                  : `<span>${el.nama[0]}</span>`
+              }
+            </div>
+            <span class="text-[11px] font-bold text-[#141414]">${el.nama}</span>
+          </div>
+        `;
+      }).join("");
+
+      // Banner Astral Express
+      const astralBanner = document.getElementById("slotAstralBanner");
+      const bannerUrl = (KONFIGURASI_TOKO.fotoAstralExpress || "").trim();
+      if (bannerUrl) {
+        astralBanner.innerHTML = `<img src="${bannerUrl}" alt="Astral Express" class="w-full h-full object-cover" />`;
+      } else {
+        astralBanner.innerHTML = `
+          <div class="w-full h-full bg-[#111726] flex flex-col items-center justify-center p-4 text-center">
+            <svg class="w-8 h-8 text-[#E6B84C] mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="4" y="3" width="16" height="14" rx="3"></rect>
+              <path d="M4 11h16"></path>
+              <circle cx="8.5" cy="14" r="1"></circle>
+              <circle cx="15.5" cy="14" r="1"></circle>
+              <path d="M7 20l2-3M17 20l-2-3"></path>
+            </svg>
+            <span class="font-orbitron text-xs font-bold text-[#E6B84C] tracking-widest">ASTRAL EXPRESS BANNER</span>
+            <span class="text-[11px] text-[#94A3B8] mt-0.5">Tempel link banner lebar pada KONFIGURASI_TOKO.fotoAstralExpress</span>
+          </div>
+        `;
+      }
+
+      // Render Wish, Kru Astral & Warp
+      renderGenshinWishCard(false);
+      renderKruAstralSelector();
+      renderHsrWarpCard(false);
+    }
+
+    function nextPaimonQuote() {
+      paimonQuoteIndex = (paimonQuoteIndex + 1) % DIALOG_PAIMON.length;
+      const textEl = document.getElementById("paimonDialogText");
+      const boxEl = document.getElementById("paimonDialogBox");
+      textEl.textContent = DIALOG_PAIMON[paimonQuoteIndex];
+      boxEl.classList.remove("animate-reveal");
+      void boxEl.offsetWidth;
+      boxEl.classList.add("animate-reveal");
+    }
+
+    // =========================================================================
+    // WISH KARAKTER ACAK GENSHIN IMPACT (TEMA HITAM & EMAS)
+    // =========================================================================
+    function renderGenshinWishCard(animate = true) {
+      const list = KONFIGURASI_TOKO.karakterAcakGenshin;
+      const char = list[currentWishIndex] || list[0];
+
+      // Cari foto elemen dari karakter atau fallback dari elemenGenshin
+      const matchingEl = KONFIGURASI_TOKO.elemenGenshin.find(
+        e => e.nama.toLowerCase() === (char.elemen || "").toLowerCase()
+      );
+      const elemenIconUrl = (char.fotoElemen || "").trim() || (matchingEl ? (matchingEl.foto || "").trim() : "");
+
+      renderImageSlot("slotWishFoto", char.foto, char.nama, "#141414", char.elemen);
+      renderSmallBadgeIcon("wishElemenIconSlot", elemenIconUrl, "El", "#B58833");
+      document.getElementById("wishElemenText").textContent = char.elemen;
+      document.getElementById("wishRegionBadge").textContent = char.region;
+      document.getElementById("wishNama").textContent = char.nama;
+      document.getElementById("wishSenjata").textContent = `Senjata: ${char.senjata}`;
+
+      if (animate) {
+        const card = document.getElementById("genshinWishCard");
+        card.classList.remove("animate-reveal");
+        void card.offsetWidth;
+        card.classList.add("animate-reveal");
+      }
+    }
+
+    function rollGenshinCharacter() {
+      const list = KONFIGURASI_TOKO.karakterAcakGenshin;
+      if (list.length <= 1) return;
+      let next = Math.floor(Math.random() * list.length);
+      if (next === currentWishIndex) next = (currentWishIndex + 1) % list.length;
+      currentWishIndex = next;
+      renderGenshinWishCard(true);
+    }
+
+    // =========================================================================
+    // KRU ASTRAL EXPRESS & WARP KARAKTER ACAK HSR (DENGAN FOTO PATH & ATRIBUT)
+    // =========================================================================
+    function renderKruAstralSelector() {
+      const grid = document.getElementById("kruSelectorGrid");
+      grid.innerHTML = KONFIGURASI_TOKO.kruHSR.map((kru, idx) => {
+        const isActive = idx === activeKruIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectKruAstral(${idx})"
+            class="p-2.5 rounded-2xl text-left flex items-center gap-2.5 border transition cursor-pointer"
+            style="
+              background-color: ${isActive ? "#171F33" : "#111726"};
+              border-color: ${isActive ? "#E6B84C" : "#25304A"};
+            "
+          >
+            <div id="kruMiniSlot_${idx}" class="w-9 h-9 rounded-xl bg-[#090D16] border border-[#25304A] flex items-center justify-center overflow-hidden shrink-0"></div>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold truncate" style="color: ${isActive ? "#E6B84C" : "#F8FAFC"};">${kru.nama}</p>
+              <p class="text-[10px] text-[#94A3B8] truncate">${kru.peran}</p>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      KONFIGURASI_TOKO.kruHSR.forEach((kru, idx) => {
+        renderImageSlot(`kruMiniSlot_${idx}`, kru.foto, kru.nama, "#E6B84C", "");
+      });
+
+      const activeKru = KONFIGURASI_TOKO.kruHSR[activeKruIndex];
+      renderImageSlot("kruActivePhoto", activeKru.foto, activeKru.nama, "#E6B84C", "Foto Kru");
+      document.getElementById("kruActiveName").textContent = activeKru.nama;
+      document.getElementById("kruActiveRole").textContent = activeKru.peran;
+      document.getElementById("kruActiveQuote").textContent = activeKru.kutipan;
+    }
+
+    function selectKruAstral(idx) {
+      activeKruIndex = idx;
+      renderKruAstralSelector();
+      const detail = document.getElementById("kruDetailCard");
+      detail.classList.remove("animate-reveal");
+      void detail.offsetWidth;
+      detail.classList.add("animate-reveal");
+    }
+
+    function renderHsrWarpCard(animate = true) {
+      const list = KONFIGURASI_TOKO.karakterAcakHSR;
+      const char = list[currentWarpIndex] || list[0];
+
+      // Resolusi URL ikon Path & Atribut (prioritaskan properti di karakter, lalu fallback ke map global)
+      const pathIconUrl = (char.fotoPath || "").trim() || (KONFIGURASI_TOKO.ikonPathHSR[char.path] || "").trim();
+      const attrIconUrl = (char.fotoAtribut || "").trim() || (KONFIGURASI_TOKO.ikonAtributHSR[char.atribut] || "").trim();
+
+      renderImageSlot("slotWarpFoto", char.foto, char.nama, "#38BDF8", "Foto Char");
+      renderSmallBadgeIcon("slotWarpPathIcon", pathIconUrl, "Path", "#E6B84C");
+      renderSmallBadgeIcon("slotWarpAtributIcon", attrIconUrl, "Attr", "#38BDF8");
+
+      document.getElementById("warpNama").textContent = char.nama;
+      document.getElementById("warpRarity").innerHTML = "&#9733;".repeat(char.rarity || 5);
+      document.getElementById("warpPathText").textContent = char.path;
+      document.getElementById("warpAtributText").textContent = char.atribut;
+
+      if (animate) {
+        const card = document.getElementById("hsrWarpCard");
+        card.classList.remove("animate-reveal");
+        void card.offsetWidth;
+        card.classList.add("animate-reveal");
+      }
+    }
+
+    function rollHsrCharacter() {
+      const list = KONFIGURASI_TOKO.karakterAcakHSR;
+      if (list.length <= 1) return;
+      let next = Math.floor(Math.random() * list.length);
+      if (next === currentWarpIndex) next = (currentWarpIndex + 1) % list.length;
+      currentWarpIndex = next;
+      renderHsrWarpCard(true);
+    }
+
+    // =========================================================================
+    // RENDER KATALOG PRICELIST DENGAN SLOT FOTO SETIAP LAYANAN
+    // =========================================================================
+    function renderServicePhotoBox(fotoUrl, namaLayanan, isDarkTheme) {
+      const cleanUrl = (fotoUrl || "").trim();
+      if (cleanUrl) {
+        return `
+          <div class="w-full h-32 sm:h-36 overflow-hidden border-b ${isDarkTheme ? "border-[#25304A] bg-[#090D16]" : "border-[#DFD5C3] bg-white"}">
+            <img
+              src="${cleanUrl}"
+              alt="${namaLayanan}"
+              class="w-full h-full object-cover"
+              onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full flex flex-col items-center justify-center p-3 text-center\\'><span class=\\'text-[10px] font-extrabold uppercase tracking-wider ${isDarkTheme ? "text-[#38BDF8]" : "text-[#B58833]"}\\'>Slot Foto</span><span class=\\'text-xs font-bold mt-0.5 ${isDarkTheme ? "text-[#94A3B8]" : "text-[#57534E]"}\\'>Slot Foto: ${namaLayanan}</span></div>'"
+            />
+          </div>
+        `;
+      }
+
+      return `
+        <div class="w-full h-32 sm:h-36 flex flex-col items-center justify-center p-3 text-center border-b select-none ${
+          isDarkTheme
+            ? "bg-[#090D16] border-[#25304A]"
+            : "bg-white border-[#DFD5C3]"
+        }">
+          <svg class="w-5 h-5 mb-1 ${isDarkTheme ? "text-[#E6B84C]" : "text-[#B58833]"}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span class="text-[11px] font-bold ${isDarkTheme ? "text-[#94A3B8]" : "text-[#57534E]"}">
+            Slot Foto: ${namaLayanan}
+          </span>
+        </div>
+      `;
+    }
+
+    function renderGenshinCatalog() {
+      const categories = ["Semua", "Explore Map", "Quest", "Daily", "Primogem"];
+      const filterBar = document.getElementById("genshinFilterBar");
+      filterBar.innerHTML = categories.map(cat => {
+        const active = cat === activeFilterGenshin;
+        return `
+          <button
+            type="button"
+            onclick="setGenshinFilter('${cat}')"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer"
+            style="
+              background-color: ${active ? "#141414" : "#F2ECE0"};
+              color: ${active ? "#F8F5EE" : "#141414"};
+              border-color: ${active ? "#141414" : "#DFD5C3"};
+            "
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+
+      const filtered = activeFilterGenshin === "Semua"
+        ? KONFIGURASI_TOKO.layananGenshin
+        : KONFIGURASI_TOKO.layananGenshin.filter(item => item.kategori === activeFilterGenshin);
+
+      const grouped = {};
+      filtered.forEach(item => {
+        if (!grouped[item.kategori]) grouped[item.kategori] = [];
+        grouped[item.kategori].push(item);
+      });
+
+      const container = document.getElementById("genshinCatalogContainer");
+      container.innerHTML = Object.keys(grouped).map(groupName => `
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-4 rounded-full bg-[#B58833]"></span>
+            <h3 class="font-cinzel text-sm sm:text-base font-extrabold text-[#141414] uppercase tracking-wider">
+              ${groupName}
+            </h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${grouped[groupName].map(pkg => `
+              <article class="bg-[#F2ECE0] border border-[#DFD5C3] rounded-2xl overflow-hidden flex flex-col justify-between">
+                ${renderServicePhotoBox(pkg.foto, pkg.nama, false)}
+                <div class="p-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                      <h4 class="font-extrabold text-sm sm:text-base text-[#141414]">${pkg.nama}</h4>
+                      <span class="shrink-0 px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-white text-[#B58833] border border-[#DFD5C3]">
+                        ${pkg.harga}
+                      </span>
+                    </div>
+                    <p class="text-xs text-[#57534E] leading-relaxed mb-4">${pkg.detail}</p>
+                  </div>
+                  <div class="pt-2.5 border-t border-[#DFD5C3] flex items-center justify-between">
+                    <span class="text-xs font-bold text-[#141414]">100% Manual</span>
+                    <button
+                      type="button"
+                      onclick="openOrderModal('Genshin Impact', '${pkg.nama.replace(/'/g, "\\'")}', '${pkg.harga}')"
+                      class="no-print px-4 py-2 rounded-xl bg-[#141414] hover:bg-[#292524] text-[#F8F5EE] font-bold text-xs transition cursor-pointer"
+                    >
+                      Pesan
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setGenshinFilter(cat) {
+      activeFilterGenshin = cat;
+      renderGenshinCatalog();
+    }
+
+    function renderHsrCatalog() {
+      const categories = ["Semua", "Eksplore", "Quest", "Event", "Daily", "Stellar Jade"];
+      const filterBar = document.getElementById("hsrFilterBar");
+      filterBar.innerHTML = categories.map(cat => {
+        const active = cat === activeFilterHsr;
+        return `
+          <button
+            type="button"
+            onclick="setHsrFilter('${cat}')"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer"
+            style="
+              background-color: ${active ? "#E6B84C" : "#171F33"};
+              color: ${active ? "#090D16" : "#F8FAFC"};
+              border-color: ${active ? "#E6B84C" : "#25304A"};
+            "
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+
+      const filtered = activeFilterHsr === "Semua"
+        ? KONFIGURASI_TOKO.layananHSR
+        : KONFIGURASI_TOKO.layananHSR.filter(item => item.kategori === activeFilterHsr);
+
+      const grouped = {};
+      filtered.forEach(item => {
+        if (!grouped[item.kategori]) grouped[item.kategori] = [];
+        grouped[item.kategori].push(item);
+      });
+
+      const container = document.getElementById("hsrCatalogContainer");
+      container.innerHTML = Object.keys(grouped).map(groupName => `
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-4 rounded-full bg-[#38BDF8]"></span>
+            <h3 class="font-orbitron text-xs sm:text-sm font-extrabold text-[#E6B84C] uppercase tracking-wider">
+              ${groupName}
+            </h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${grouped[groupName].map(pkg => `
+              <article class="bg-[#171F33] border border-[#25304A] rounded-2xl overflow-hidden flex flex-col justify-between">
+                ${renderServicePhotoBox(pkg.foto, pkg.nama, true)}
+                <div class="p-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                      <h4 class="font-extrabold text-sm sm:text-base text-[#F8FAFC]">${pkg.nama}</h4>
+                      <span class="shrink-0 px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-[#111726] text-[#38BDF8] border border-[#25304A]">
+                        ${pkg.harga}
+                      </span>
+                    </div>
+                    <p class="text-xs text-[#94A3B8] leading-relaxed mb-4">${pkg.detail}</p>
+                  </div>
+                  <div class="pt-2.5 border-t border-[#25304A] flex items-center justify-between">
+                    <span class="text-xs font-bold text-[#E6B84C]">100% Manual</span>
+                    <button
+                      type="button"
+                      onclick="openOrderModal('Honkai: Star Rail', '${pkg.nama.replace(/'/g, "\\'")}', '${pkg.harga}')"
+                      class="no-print px-4 py-2 rounded-xl bg-[#E6B84C] hover:bg-[#D4A63B] text-[#090D16] font-extrabold text-xs transition cursor-pointer"
+                    >
+                      Pesan
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setHsrFilter(cat) {
+      activeFilterHsr = cat;
+      renderHsrCatalog();
+    }
+
+    // =========================================================================
+    // PERPINDAHAN SLIDE & TEMA SOLID OTOMATIS
+    // =========================================================================
+    function switchSlide(index) {
+      if (index === currentSlide) return;
+      currentSlide = index;
+
+      const track = document.getElementById("sliderTrack");
+      track.style.transform = `translateX(-${index * 50}%)`;
+
+      const tabGenshin = document.getElementById("tabBtnGenshin");
+      const tabHsr = document.getElementById("tabBtnHsr");
+
+      if (index === 0) {
+        // Tema Terang Genshin Impact (Hitam Pekat & Emas)
+        document.body.classList.remove("theme-hsr");
+        document.body.classList.add("theme-genshin");
+        tabGenshin.style.backgroundColor = "#141414";
+        tabGenshin.style.color = "#F8F5EE";
+        tabHsr.style.backgroundColor = "transparent";
+        tabHsr.style.color = "#57534E";
+      } else {
+        // Tema Gelap Honkai: Star Rail
+        document.body.classList.remove("theme-genshin");
+        document.body.classList.add("theme-hsr");
+        tabHsr.style.backgroundColor = "#E6B84C";
+        tabHsr.style.color = "#090D16";
+        tabGenshin.style.backgroundColor = "transparent";
+        tabGenshin.style.color = "#94A3B8";
+      }
+
+      updateAudioTrackForTheme();
+    }
+
+    // Touch Swipe Gesture untuk Mobile
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const viewport = document.getElementById("sliderViewport");
+
+    viewport.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    viewport.addEventListener("touchend", (e) => {
+      const dx = touchStartX - e.changedTouches[0].clientX;
+      const dy = Math.abs(touchStartY - e.changedTouches[0].clientY);
+      if (Math.abs(dx) > 55 && Math.abs(dx) > dy) {
+        if (dx > 0 && currentSlide === 0) switchSlide(1);
+        else if (dx < 0 && currentSlide === 1) switchSlide(0);
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // MESIN BACKSOUND (CUSTOM MP3 ATAU WEB AUDIO API SYNTH FALLBACK)
+    // =========================================================================
+    let isAudioPlaying = false;
+    let masterVolume = 0.4;
+    let audioCtx = null;
+    let synthTimer = null;
+    let noteStep = 0;
+
+    const GENSHIN_SCALE = [523.25, 587.33, 659.25, 739.99, 783.99, 987.77, 783.99, 659.25];
+    const HSR_SCALE     = [293.66, 349.23, 440.00, 523.25, 659.25, 523.25, 440.00, 329.63];
+
+    function stopWebAudioLoop() {
+      if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+    }
+
+    function startWebAudioLoop() {
+      stopWebAudioLoop();
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      const playSingleNote = () => {
+        if (!isAudioPlaying || !audioCtx) return;
+        const scale = currentSlide === 0 ? GENSHIN_SCALE : HSR_SCALE;
+        const freq = scale[noteStep % scale.length];
+        noteStep++;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = currentSlide === 0 ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+
+        const peak = Math.max(0.001, masterVolume * 0.14);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(peak, now + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.3);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 1.35);
+      };
+
+      playSingleNote();
+      synthTimer = setInterval(playSingleNote, 750);
+    }
+
+    function updateAudioTrackForTheme() {
+      const mp3Player = document.getElementById("customBgmPlayer");
+      const trackLabel = document.getElementById("audioTrackLabel");
+      const statusLabel = document.getElementById("audioStatusLabel");
+      const toggleBtn = document.getElementById("audioToggleBtn");
+
+      const isGenshin = currentSlide === 0;
+      trackLabel.textContent = isGenshin
+        ? "Genshin Impact — Teyvat Harp"
+        : "Honkai: Star Rail — Astral Echo";
+
+      const mp3Url = (isGenshin ? KONFIGURASI_TOKO.backsoundGenshin : KONFIGURASI_TOKO.backsoundHSR).trim();
+
+      if (!isAudioPlaying) {
+        mp3Player.pause();
+        stopWebAudioLoop();
+        toggleBtn.innerHTML = "&#9654;";
+        statusLabel.textContent = "Musik Latar Dijeda";
+        return;
+      }
+
+      toggleBtn.innerHTML = "&#10074;&#10074;";
+      statusLabel.textContent = mp3Url ? "Memutar MP3 Custom" : "Memutar Melodi Ambient";
+
+      if (mp3Url) {
+        stopWebAudioLoop();
+        if (mp3Player.getAttribute("data-current-src") !== mp3Url) {
+          mp3Player.src = mp3Url;
+          mp3Player.setAttribute("data-current-src", mp3Url);
+        }
+        mp3Player.volume = masterVolume;
+        mp3Player.play().catch(() => {
+          startWebAudioLoop();
+        });
+      } else {
+        mp3Player.pause();
+        startWebAudioLoop();
+      }
+    }
+
+    function enterStore(withMusic) {
+      const overlay = document.getElementById("loadingOverlay");
+      overlay.style.opacity = "0";
+      overlay.style.pointerEvents = "none";
+      setTimeout(() => {
+        overlay.style.display = "none";
+      }, 300);
+
+      isAudioPlaying = Boolean(withMusic);
+      updateAudioTrackForTheme();
+    }
+
+    function toggleAudio() {
+      isAudioPlaying = !isAudioPlaying;
+      updateAudioTrackForTheme();
+    }
+
+    function changeVolume(val) {
+      masterVolume = parseFloat(val);
+      const mp3Player = document.getElementById("customBgmPlayer");
+      mp3Player.volume = masterVolume;
+    }
+
+    // =========================================================================
+    // MODAL ORDER WHATSAPP & UNDUH FILE INDEX.HTML
+    // =========================================================================
+    function openOrderModal(game, paket, harga) {
+      selectedOrder = { game, paket, harga };
+      document.getElementById("orderSummaryBox").innerHTML = `
+        <div class="flex justify-between">
+          <span style="color: var(--text-muted);">Game:</span>
+          <span class="font-extrabold" style="color: var(--text-main);">${game}</span>
+        </div>
+        <div class="flex justify-between">
+          <span style="color: var(--text-muted);">Paket:</span>
+          <span class="font-extrabold" style="color: var(--primary);">${paket}</span>
+        </div>
+        <div class="flex justify-between">
+          <span style="color: var(--text-muted);">Estimasi Harga:</span>
+          <span class="font-extrabold" style="color: var(--accent);">${harga}</span>
+        </div>
+      `;
+
+      const uidInput = document.getElementById("customerUid");
+      uidInput.placeholder = game === "Genshin Impact"
+        ? "Contoh: 801234567 (Server Asia)"
+        : "Contoh: 809876543 (Server Asia)";
+
+      const modal = document.getElementById("orderModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById("orderModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function sendOrderToWhatsApp(e) {
+      e.preventDefault();
+      const nama = document.getElementById("customerName").value.trim();
+      const uid = document.getElementById("customerUid").value.trim();
+      const login = document.getElementById("loginMethod").value;
+      const notes = document.getElementById("orderNotes").value.trim() || "-";
+
+      const message =
+`Halo Admin *${KONFIGURASI_TOKO.namaToko}*, saya mau order joki:
+
+*Game:* ${selectedOrder.game}
+*Paket:* ${selectedOrder.paket}
+*Harga:* ${selectedOrder.harga}
+*Nama:* ${nama}
+*UID/Server:* ${uid}
+*Login Via:* ${login}
+*Catatan:* ${notes}
+
+Mohon info antrean dan pembayarannya ya!`;
+
+      const cleanWa = (KONFIGURASI_TOKO.nomorWA || "6281234567890").replace(/[^0-9]/g, "");
+      window.open(`https://wa.me/${cleanWa}?text=${encodeURIComponent(message)}`, "_blank");
+      closeOrderModal();
+    }
+
+    document.getElementById("orderModal").addEventListener("click", (e) => {
+      if (e.target.id === "orderModal") closeOrderModal();
+    });
+
+    function downloadIndexHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll("[data-bard-injected]").forEach(el => el.remove());
+      const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // STARTUP SAAT HALAMAN SELESAI DIMUAT
+    // =========================================================================
+    window.onload = function () {
+      initStoreAndSlots();
+      renderGenshinCatalog();
+      renderHsrCatalog();
+    };
+  </script>
+</body>
+</html>
